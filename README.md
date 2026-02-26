@@ -101,7 +101,7 @@ Fertilizer_Prediction/
 Three machine learning models are available for fertilizer prediction:
 
 | Model             | File                     | Size    | Notes                              |
-|-------------------|--------------------------|---------|------------------------------------|
+|-------------------|--------------------------|---------|-------------------------------------|
 | **Random Forest** | `random_forest_model.pkl`| ~44 MB  | Default / recommended model        |
 | **XGBoost**       | `XGBoost.pkl`            | ~44 MB  | Gradient boosting ensemble         |
 | **SVM**           | `SVM_model.pkl`          | ~2.5 MB | Support Vector Machine classifier  |
