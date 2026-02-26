@@ -1,0 +1,406 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farming — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ── CSS Variables ── */
+        :root {
+            --primary: #067528;
+            --primary-dark: #345434;
+            --primary-light: #0a9c35;
+            --secondary: #555424;
+            --sage: #d1e2c4;
+            --sage-dark: #b8cfaa;
+            --accent-gold: #FFD700;
+            --accent-lime: #32CD32;
+            --bg-deep: #071c0a;
+            --bg-mid: #0d2e12;
+            --text-light: #f0f7ec;
+            --text-muted: #a8c5a0;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body,
+        html {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        /* ── Animated Background ── */
+        .bg-scene {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 50%, #0f3b16 100%);
+            z-index: 0;
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: drift 12s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary), transparent);
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-lime), transparent);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -6s;
+            opacity: 0.2;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-gold), transparent);
+            top: 50%;
+            right: 20%;
+            animation-delay: -3s;
+            opacity: 0.12;
+        }
+
+        @keyframes drift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -40px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(-20px, 30px) scale(0.97);
+            }
+        }
+
+        /* Grid lines overlay */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(6, 117, 40, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 117, 40, 0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* ── Page Layout ── */
+        .page-center {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* ── Login Card ── */
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(7, 28, 10, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(6, 117, 40, 0.35);
+            border-radius: 24px;
+            padding: 48px 44px;
+            box-shadow:
+                0 0 0 1px rgba(50, 205, 50, 0.08),
+                0 24px 80px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(32px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Brand mark */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-lime));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 16px rgba(50, 205, 50, 0.35);
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(6, 117, 40, 0.4), transparent);
+            margin-bottom: 32px;
+        }
+
+        .card-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .card-subtitle strong {
+            color: var(--accent-lime);
+            font-weight: 600;
+        }
+
+        /* ── Form Fields ── */
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+        }
+
+        .field-wrap {
+            position: relative;
+        }
+
+        .field-wrap .icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(6, 117, 40, 0.3);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .field input::placeholder {
+            color: rgba(168, 197, 160, 0.4);
+        }
+
+        .field input:focus {
+            border-color: var(--accent-lime);
+            background: rgba(50, 205, 50, 0.06);
+            box-shadow: 0 0 0 4px rgba(50, 205, 50, 0.12);
+        }
+
+        /* ── Submit Button ── */
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-lime) 100%);
+            color: #fff;
+            box-shadow: 0 6px 24px rgba(6, 117, 40, 0.45);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-lime), var(--primary));
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .btn-login:hover::before {
+            opacity: 1;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(50, 205, 50, 0.45);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-login span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Footer note ── */
+        .card-footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(168, 197, 160, 0.5);
+        }
+
+        .card-footer strong {
+            color: var(--accent-gold);
+        }
+
+        /* ── Accent badge ── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: var(--accent-gold);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="bg-scene">
+        <div class="grid-overlay"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="page-center">
+        <div class="login-card">
+
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-icon">🌾</div>
+                <div class="brand-text">
+                    <h1>SmartFarm AI</h1>
+                    <span>Precision Agriculture Platform</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="badge">🔒 Secure Portal</div>
+
+            <h2 class="card-title">Welcome back</h2>
+            <p class="card-subtitle">Sign in to access <strong>crop yield predictions</strong></p>
+
+            <form action="input" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="field">
+                    <label for="name">Username</label>
+                    <div class="field-wrap">
+                        <span class="icon">👤</span>
+                        <input type="text" name="name" id="name" placeholder="Enter your username" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="field-wrap">
+                        <span class="icon">🔑</span>
+                        <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span>Sign In →</span>
+                </button>
+            </form>
+
+            <div class="card-footer">
+                <strong>SmartFarm AI</strong> — Powered by Machine Learning &amp; Agronomics
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{% static 'layout/scripts/jquery.min.js' %}"></script>
+</body>
+
+</html>
